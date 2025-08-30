@@ -14,9 +14,17 @@
         const root = ReactDOM.createRoot(container);
 
         function Header() {
-            return (<h1>Belajar React Bareng Pa Dhika 🚀</h1>)
+            return (<h1>Belajar React Bareng Pa Dhika 🚀</h1>);
         }
-        root.render(<Header />)
+
+        function HomePage() {
+            return (
+                <>
+                    <Header />
+                </>
+            );
+        }
+        root.render(<HomePage />)
     </script>
 </body>
 </html>
