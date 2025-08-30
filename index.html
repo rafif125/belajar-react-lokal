@@ -13,14 +13,14 @@
         const container = document.getElementById('root');
         const root = ReactDOM.createRoot(container);
 
-        function Header(props) {
-            return (<h1>Belajar React Bareng {props.name} 🚀</h1>);
+        function Header({ name }) {
+            return (<h1>Belajar React Bareng {name ? name : 'WPU'} 🚀</h1>);
         }
 
         function HomePage() {
             return (
                 <>
-                    <Header name ="WPU" />
+                    <Header />
                     <Header name = "Pa Dhika" />
                 </>
             );
