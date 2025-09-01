@@ -18,10 +18,17 @@
         }
 
         function HomePage() {
+            const students = ['Sandhika', 'Doddy', 'Erik'];
             return (
                 <>
-                    <Header />
                     <Header name = "Pa Dhika" />
+                    <ul>
+                        {
+                            students.map((student) => (
+                                <li>{student}</li>
+                            ))
+                        }    
+                    </ul>
                 </>
             );
         }
