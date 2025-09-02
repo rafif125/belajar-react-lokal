@@ -19,6 +19,12 @@
 
         function HomePage() {
             const students = ['Sandhika', 'Doddy', 'Erik'];
+            const [likes, setLikes] = React.useState(0);
+
+            function handleClick() {
+                setLikes(likes + 1);
+            }
+
             return (
                 <>
                     <Header name = "Pa Dhika" />
@@ -29,6 +35,7 @@
                             ))
                         }    
                     </ul>
+                    <button onClick={handleClick}>Like ({likes})</button>
                 </>
             );
         }
