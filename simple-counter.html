@@ -21,7 +21,7 @@
             const buttonStyle = (text !== 'Reset') ? {} : {margin:20, display: 'block'}
 
             return(
-                <button onClick={onClick ? onClick : ''} style={{ padding: '10px', margin: '10px' }}>{text ? text : ''}</button>
+                <button onClick={onClick ? onClick : ''} style={buttonStyle}>{text ? text : ''}</button>
             )
         }
 
@@ -51,7 +51,6 @@
                     <Button text = "-" onClick = {decreaseCounter} />
                     <Counter counter = {counter} />
                     <Button text = "+" onClick = {increaseCounter} />
-                    <br />
                     <Button text = "Reset" onClick = {resetCounter} />
                 </>
             )
