@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Counter</title>
+    <title>Complex Counter</title>
     <link rel="icon" href="../R-Logo.svg" type="image/x-icon">
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
@@ -16,16 +16,22 @@
         const container = document.getElementById('root');
         const root = ReactDOM.createRoot(container);
 
-        function Button({ text, onClick }){
+        function Button({ text, onClick, counter }){
             
+            const disabled = (text !== 'Reset') ? ((counter > 9 || counter < 0) ? true : false) : ((counter > 9 || counter < 0) ? false : true);
+
             const buttonStyle = (text !== 'Reset') ? {} : {margin:20, display: 'block'}
 
             return(
-                <button onClick={onClick ? onClick : ''} style={buttonStyle}>{text ? text : ''}</button>
+                <button onClick={onClick ? onClick : ''} disabled = {disabled} style={buttonStyle}>{text ? text : ''}</button>
             )
         }
 
         function Counter({counter}){
+            if (counter > 9 || counter < 0) {
+                counter = 'Done';
+            }
+
             return(
                 <span style = {{margin: 20}}>{counter}</span>
             )
@@ -48,10 +54,10 @@
 
             return(
                 <>
-                    <Button text = "-" onClick = {decreaseCounter} />
+                    <Button text = "-" onClick = {decreaseCounter} counter = {counter} />
                     <Counter counter = {counter} />
-                    <Button text = "+" onClick = {increaseCounter} />
-                    <Button text = "Reset" onClick = {resetCounter} />
+                    <Button text = "+" onClick = {increaseCounter} counter = {counter} />
+                    <Button text = "Reset" onClick = {resetCounter} counter = {counter} />
                 </>
             )
         }
